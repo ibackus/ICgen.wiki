@@ -20,7 +20,7 @@ Make sure to add the created ICgen directory to your PYTHONPATH environmental va
 
 ## 3. Setup ICgen
 
-ChaNGa is required by ICgen.  To allow ICgen to properly execute ChaNGa, you'll have to edit or create a preset for running ChaNGa.  This can be done in python and is pretty simple.
+ChaNGa is required by ICgen.  To allow ICgen to properly execute ChaNGa, you'll have to edit or create a preset for running ChaNGa.  This can be done in python and is pretty simple.  This only needs to be done once, the settings will be saved.
 
 ChaNGa presets are store as a 4 element list (or tuple).  These basically supply the command-line arguments which are used for executing ChaNGa and they are all strings
 [runner, runner_arguments, ChaNGa, ChaNGa_arguments]
@@ -45,8 +45,13 @@ ICgen.global_settings['changa_presets']['default'] = 'local'
 
 # Save settings
 ICgen.global_settings.save()
-
-# If needed, reset the default settings
-ICgen.global_settings.restore_defaults()
-
 ```
+
+If needed, the default settings can be restored:
+```python
+ICgen.global_settings.restore_defaults()
+ICgen.global_settings.save()
+```
+
+# Running ICgen/making initial conditions
+The following is an example script for generating a set of initial conditions

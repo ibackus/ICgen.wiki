@@ -81,8 +81,13 @@ IC.settings.sigma()
 ```
 The important parameters to set are:
 * **Rd** : Disk radius, should be a pynbody SimArray
-* **Qmin** : Minimum estimated Toomre Q in the disk
+* **Qmin** : Minimum estimated Toomre Q in the disk.  This will in general differ from the actual Q min.
 * **n_points** : number of radial points to calculate sigma at
+
+The other parameters include:
+* **rin** : Dimensionless radius (multiple of disk radius) where the interior cut-off is applied.
+* **rmax** : Maximum dimensionless radius (multiple of disk radius) to evaluate surface density at.
+* **cutlength** : Dimensionless length scale of the exterior exponential cutoff (multiple of disk radius).
 
 Let's generate a disk with powerlaw up to 10 au followed by a cutoff with a Q of 1.0.  To save time, lets do it at low resolution
 ```python

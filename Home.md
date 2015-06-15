@@ -89,7 +89,7 @@ The other parameters include:
 * **rmax** : Maximum dimensionless radius (multiple of disk radius) to evaluate surface density at.
 * **cutlength** : Dimensionless length scale of the exterior exponential cutoff (multiple of disk radius).
 
-Let's generate a disk with powerlaw up to 10 au followed by a cutoff with a Q of 1.0.  To save time, lets do it at low resolution
+Let's generate a disk with powerlaw up to 10 au followed by a cutoff with a Q of approximately 1.0.  The actual Toomre Q will differ from this number significantly.  This approximation is just a simple way of setting the surface density normalization.  To save time, lets do it at low resolution
 ```python
 IC.settings.sigma.Qmin = 1.0
 IC.settings.sigma.n_points = 100
